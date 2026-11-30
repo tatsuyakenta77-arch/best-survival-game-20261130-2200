@@ -66,9 +66,10 @@ function stageDay(game) {
     game.player.inventory.stone = 2;
     game.player.inventory.berry = 3;
     // A few real steps with the action held: the swing and the ring show.
-    for (let i = 0; i < 14; i += 1) {
+    for (let i = 0; i < 9; i += 1) {
       stepGame(game, 1 / 30, { x: 0, y: 0 }, game.player.angle, true);
     }
+    game.score = 12;
   }
   if (bush) bush.berries = 2;
   game.world.time = DAY.lengthSeconds * 0.3; // late morning
@@ -89,6 +90,7 @@ function stageDusk(game) {
   game.player.inventory.berry = 5;
   game.player.hunger = 74;
   game.player.health = 96;
+  game.score = 180;
   addMessage(game, 'Dusk — the camp is ready. Keep the fire between you and the dark.');
   return 'play';
 }
@@ -104,7 +106,8 @@ function stageNight(game) {
   game.player.inventory.berry = 4;
   game.player.hunger = 61;
   game.player.health = 78;
-  scatterWolves(game, 3, 330);
+  game.score = 320;
+  scatterWolves(game, 3, 255);
   addMessage(game, 'Night falls — 3 wolves prowl the dark. Stay near firelight!', 4.5);
   return 'play';
 }

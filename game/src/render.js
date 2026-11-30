@@ -51,14 +51,18 @@ function drawGround(r, cam, world) {
   const pattern = ctx.createPattern(r.ground, 'repeat');
   ctx.fillStyle = pattern;
   ctx.fillRect(cam.x, cam.y, VIEW.width, VIEW.height);
-  // Dirt clearing around the spawn camp.
-  ctx.fillStyle = '#8a6b42';
+  // Dirt clearing around the spawn camp, with a log pile and stones.
+  ctx.fillStyle = '#977950';
   ctx.beginPath();
-  ctx.ellipse(world.camp.x, world.camp.y, 150, 110, 0, 0, Math.PI * 2);
+  ctx.ellipse(world.camp.x, world.camp.y, 105, 76, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,0.08)';
+  ctx.fillStyle = '#6b4a2b';
+  ctx.fillRect(world.camp.x - 78, world.camp.y + 34, 34, 9);
+  ctx.fillRect(world.camp.x - 74, world.camp.y + 26, 30, 9);
+  ctx.fillStyle = '#8d8d94';
   ctx.beginPath();
-  ctx.ellipse(world.camp.x, world.camp.y, 150, 110, 0, 0, Math.PI * 2);
+  ctx.arc(world.camp.x + 62, world.camp.y + 42, 7, 0, Math.PI * 2);
+  ctx.arc(world.camp.x + 78, world.camp.y + 30, 5, 0, Math.PI * 2);
   ctx.fill();
   // Pond.
   const p = world.pond;
@@ -197,7 +201,7 @@ function drawStructure(r, s, time) {
     ctx.fillStyle = '#8a5a30';
     ctx.fillRect(s.x - 46, s.y - 34, 8, 58);
     ctx.fillRect(s.x + 38, s.y - 34, 8, 58);
-    ctx.fillStyle = '#a4713a';
+    ctx.fillStyle = '#b07a42';
     ctx.beginPath();
     ctx.moveTo(s.x - 56, s.y - 30);
     ctx.lineTo(s.x + 56, s.y - 30);
@@ -205,6 +209,15 @@ function drawStructure(r, s, time) {
     ctx.lineTo(s.x - 40, s.y + 24);
     ctx.closePath();
     ctx.fill();
+    ctx.strokeStyle = '#7d5a34';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(s.x - 56, s.y - 30);
+    ctx.lineTo(s.x + 56, s.y - 30);
+    ctx.stroke();
+    // Dark doorway so it reads as a shelter, not a fence.
+    ctx.fillStyle = '#2e2118';
+    ctx.fillRect(s.x - 10, s.y - 6, 20, 30);
     ctx.fillStyle = '#7d5a34';
     for (let i = -2; i <= 2; i += 1) {
       ctx.fillRect(s.x + i * 20 - 2, s.y - 30, 4, 54);
@@ -339,8 +352,13 @@ function drawWolf(r, wolf, game) {
   // Glowing eyes — the threat you spot first at night.
   ctx.fillStyle = '#ffcf3d';
   ctx.beginPath();
-  ctx.arc(22, -4, 2.2, 0, Math.PI * 2);
-  ctx.arc(22, 4, 2.2, 0, Math.PI * 2);
+  ctx.arc(22, -4, 2.8, 0, Math.PI * 2);
+  ctx.arc(22, 4, 2.8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255, 207, 61, 0.35)';
+  ctx.beginPath();
+  ctx.arc(22, -4, 5.5, 0, Math.PI * 2);
+  ctx.arc(22, 4, 5.5, 0, Math.PI * 2);
   ctx.fill();
   // Health bar when hurt.
   if (wolf.health < 52) {
@@ -358,7 +376,7 @@ function drawLight(r, game, cam) {
   const world = game.world;
   const dark = darkness(world);
   lctx.clearRect(0, 0, VIEW.width, VIEW.height);
-  lctx.fillStyle = `rgba(8, 12, 34, ${dark * 0.82})`;
+  lctx.fillStyle = `rgba(8, 12, 34, ${dark * 0.68})`;
   lctx.fillRect(0, 0, VIEW.width, VIEW.height);
   // Punch holes of warm light: lantern, campfires, dusk sun.
   lctx.globalCompositeOperation = 'destination-out';
@@ -374,9 +392,9 @@ function drawLight(r, game, cam) {
     lctx.fill();
   }
   const p = game.player;
-  hole(p.x, p.y, 210, 0.9);
+  hole(p.x, p.y, 245, 0.95);
   for (const s of world.structures) {
-    if (s.kind === 'campfire') hole(s.x, s.y, BUILD.campfire.lightRadius, 0.95);
+    if (s.kind === 'campfire') hole(s.x, s.y, BUILD.campfire.lightRadius + 40, 1.0);
   }
   lctx.globalCompositeOperation = 'source-over';
   ctx.drawImage(light, 0, 0);
